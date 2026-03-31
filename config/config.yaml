@@ -1,0 +1,35 @@
+# Pipeline settings (paths relative to repository root unless absolute).
+# Override API URL: export DATA_API_URL="https://..."
+
+api:
+  url: "https://jsonplaceholder.typicode.com/posts"
+  timeout_seconds: 30
+
+paths:
+  raw_json: "data/raw/posts.json"
+  processed_csv: "data/processed/posts_clean.csv"
+  sqlite_db: "data/processed/analytics.db"
+
+sqlite:
+  table_name: "posts"
+
+transform:
+  # Columns that must be present after DataFrame construction
+  required_columns:
+    - id
+    - userId
+    - title
+    - body
+  id_column: "id"
+  # Derived column: length of title (characters)
+  derived_title_length_column: "title_len"
+
+validation:
+  min_rows: 1
+  unique_id_column: "id"
+
+logging:
+  log_dir: "logs"
+  log_file: "pipeline.log"
+  max_bytes: 1048576 # 1 MiB per file
+  backup_count: 5
